@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8.0 (2026-12-05)
+* Implement custom JSON serialization, bump Fava to 1.31 [#202](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/202) ([@andreasgerstmayr](https://github.com/andreasgerstmayr))
+* fix: return plain floats from IRR and Modified Dietz metrics [#201](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/201) ([@Boelensman1](https://github.com/Boelensman1))
+* fix: clicking the already-selected currency toggle crashes the page [#195](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/195) ([@Ericyan23](https://github.com/Ericyan23))
+
 ## v2.7.0 (2026-07-04)
 * feat: support multiple currencies per account [#190](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/190) ([@andreasgerstmayr](https://github.com/andreasgerstmayr))
 * Fixed investments filter [#188](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/188) ([@romamo](https://github.com/romamo))
