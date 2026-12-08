@@ -1,0 +1,333 @@
+- banner:
+  - img
+  - heading "Beancount ▾›Portfolio Returns" [level=1]:
+    - text: ""
+    - strong: ›Portfolio Returns
+  - combobox "Time"
+  - combobox "Account"
+  - combobox "Filter by tag, payee, …"
+- complementary:
+  - list:
+    - listitem:
+      - link "Income Statement":
+        - /url: /beancount/income_statement/
+    - listitem:
+      - link "Balance Sheet":
+        - /url: /beancount/balance_sheet/
+    - listitem:
+      - link "Trial Balance":
+        - /url: /beancount/trial_balance/
+    - listitem:
+      - link "Journal":
+        - /url: /beancount/journal/
+    - listitem:
+      - link "Query":
+        - /url: /beancount/query/
+    - listitem:
+      - combobox "Go to account"
+  - list:
+    - listitem:
+      - link "Holdings":
+        - /url: /beancount/holdings/
+    - listitem:
+      - link "Commodities":
+        - /url: /beancount/commodities/
+    - listitem:
+      - link "Documents":
+        - /url: /beancount/documents/
+    - listitem:
+      - link "Events":
+        - /url: /beancount/events/
+    - listitem:
+      - link "Statistics":
+        - /url: /beancount/statistics/
+  - list:
+    - listitem:
+      - link "Editor":
+        - /url: /beancount/editor/
+      - link "+":
+        - /url: "#add-transaction"
+    - listitem:
+      - link "Import":
+        - /url: /beancount/import/
+      - link "⬇":
+        - /url: "#export"
+    - listitem:
+      - link "Options":
+        - /url: /beancount/options/
+    - listitem:
+      - link "Help":
+        - /url: /beancount/help/
+      - button "?"
+  - list:
+    - listitem:
+      - link "Portfolio Returns":
+        - /url: /beancount/extension/FavaPortfolioReturns/
+- article:
+  - heading "Portfolio" [level=3]:
+    - link "Portfolio":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=portfolio
+  - heading "Performance" [level=3]:
+    - link "Performance":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=performance
+  - heading "Returns" [level=3]:
+    - link "Returns":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=returns
+  - heading "Metrics" [level=3]:
+    - link "Metrics":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=metrics
+  - heading "Dividends" [level=3]:
+    - link "Dividends":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=dividends
+  - heading "Cash Flows" [level=3]:
+    - link "Cash Flows":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=cash_flows
+  - heading "Groups" [level=3]:
+    - link "Groups":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=groups
+  - heading "Investments" [level=3]:
+    - link "Investments":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=investments
+  - heading "Asset Allocation" [level=3]:
+    - link "Asset Allocation":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=asset_allocation
+  - heading "Missing Prices" [level=3]:
+    - link "Missing Prices":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=missing_prices
+  - heading "Help" [level=3]:
+    - link "Help":
+      - /url: /beancount/extension/FavaPortfolioReturns/?path=help
+  - group:
+    - button /[\d,.]+[bkmBKM]+/
+    - button /[\d,.]+[bkmBKM]+/
+    - button "YTD"
+    - button "1Y"
+    - button "3Y"
+    - button "5Y"
+    - button "MAX" [pressed]
+  - group:
+    - button "USD" [pressed]
+    - button "EUR"
+  - text: Portfolios
+  - combobox "Portfolios"
+  - button "Open"
+  - button "Collapse ETrade (by commodity)" [expanded]
+  - heading "ETrade (by commodity)" [level=3]
+  - paragraph: "/Accounts: \\^Assets:US:ETrade: — Total value: \\$\\d+,\\d+\\.\\d+ — Divergence threshold: ±min\\(5% of the portfolio, \\d+% of the target\\), see the Threshold column/"
+  - alert: Some assets diverge from the target allocation beyond their own divergence threshold.
+  - grid:
+    - row "Commodity Target Current Value Sort Deviation Threshold Rebalance":
+      - columnheader "Commodity"
+      - columnheader "Target"
+      - columnheader "Current"
+      - columnheader "Value Sort":
+        - text: ""
+        - button "Sort"
+      - columnheader "Deviation"
+      - columnheader "Threshold"
+      - columnheader "Rebalance"
+    - rowgroup:
+      - row /GLD \(SPDR Gold Trust \(ETF\)\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ \+\d+\.\d+% ±\d+\.\d+% Sell \$\d+,\d+\.\d+/:
+        - gridcell "GLD (SPDR Gold Trust (ETF))"
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /\+\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Sell \$\d+,\d+\.\d+/
+      - row /ITOT \(iShares Core S&P Total U\.S\. Stock Market ETF\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+,\d+\.\d+/:
+        - gridcell "ITOT (iShares Core S&P Total U.S. Stock Market ETF)"
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+,\d+\.\d+/
+      - row /VEA \(Vanguard FTSE Developed Markets ETF\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+\.\d+/:
+        - gridcell "VEA (Vanguard FTSE Developed Markets ETF)"
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+\.\d+/
+      - row /VHT \(Vanguard Health Care ETF\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+\.\d+/:
+        - gridcell "VHT (Vanguard Health Care ETF)"
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+\.\d+/
+  - button "Collapse ETrade (by class)" [expanded]
+  - heading "ETrade (by class)" [level=3]
+  - paragraph: "/Accounts: \\^Assets:US:ETrade: — Total value: \\$\\d+,\\d+\\.\\d+ — Divergence threshold: ±min\\(5% of the portfolio, \\d+% of the target\\), see the Threshold column/"
+  - alert: Some assets diverge from the target allocation beyond their own divergence threshold.
+  - grid:
+    - row "Asset class / Commodity Target Current Value Sort Deviation Threshold Rebalance":
+      - columnheader "Asset class / Commodity"
+      - columnheader "Target"
+      - columnheader "Current"
+      - columnheader "Value Sort":
+        - text: ""
+        - button "Sort"
+      - columnheader "Deviation"
+      - columnheader "Threshold"
+      - columnheader "Rebalance"
+    - rowgroup:
+      - row /Collapse stocks stocks \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+%/:
+        - gridcell "Collapse stocks stocks":
+          - button "Collapse stocks" [expanded]
+          - text: ""
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell
+      - row /Collapse stocks \(other\) stocks \(other\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+,\d+\.\d+/:
+        - gridcell "Collapse stocks (other) stocks (other)":
+          - button "Collapse stocks (other)" [expanded]
+          - text: ""
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+,\d+\.\d+/
+      - row /ITOT \(iShares Core S&P Total U\.S\. Stock Market ETF\) \d+\.\d+% \$\d+,\d+\.\d+ Buy \$\d+,\d+\.\d+/:
+        - gridcell "ITOT (iShares Core S&P Total U.S. Stock Market ETF)"
+        - gridcell
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell
+        - gridcell
+        - gridcell /Buy \$\d+,\d+\.\d+/
+      - row /VEA \(Vanguard FTSE Developed Markets ETF\) \d+\.\d+% \$\d+,\d+\.\d+ Buy \$\d+,\d+\.\d+/:
+        - gridcell "VEA (Vanguard FTSE Developed Markets ETF)"
+        - gridcell
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell
+        - gridcell
+        - gridcell /Buy \$\d+,\d+\.\d+/
+      - row /Collapse stocks:health stocks:health \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+\.\d+/:
+        - gridcell "Collapse stocks:health stocks:health":
+          - button "Collapse stocks:health" [expanded]
+          - text: ""
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+\.\d+/
+      - row /VHT \(Vanguard Health Care ETF\) \d+\.\d+% \$\d+,\d+\.\d+ Buy \$\d+\.\d+/:
+        - gridcell "VHT (Vanguard Health Care ETF)"
+        - gridcell
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell
+        - gridcell
+        - gridcell /Buy \$\d+\.\d+/
+      - row /Collapse gold gold \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ \+\d+\.\d+% ±\d+\.\d+% Sell \$\d+,\d+\.\d+/:
+        - gridcell "Collapse gold gold":
+          - button "Collapse gold" [expanded]
+          - text: ""
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /\+\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Sell \$\d+,\d+\.\d+/
+      - row /GLD \(SPDR Gold Trust \(ETF\)\) \d+\.\d+% \$\d+,\d+\.\d+ Sell \$\d+,\d+\.\d+/:
+        - gridcell "GLD (SPDR Gold Trust (ETF))"
+        - gridcell
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell
+        - gridcell
+        - gridcell /Sell \$\d+,\d+\.\d+/
+  - button "Collapse Vanguard (by commodity)" [expanded]
+  - heading "Vanguard (by commodity)" [level=3]
+  - paragraph: "/Accounts: \\^Assets:US:Vanguard: — Total value: \\$\\d+,\\d+\\.\\d+ — Divergence threshold: ±min\\(5% of the portfolio, \\d+% of the target\\), see the Threshold column/"
+  - grid:
+    - row "Commodity Target Current Value Sort Deviation Threshold Rebalance":
+      - columnheader "Commodity"
+      - columnheader "Target"
+      - columnheader "Current"
+      - columnheader "Value Sort":
+        - text: ""
+        - button "Sort"
+      - columnheader "Deviation"
+      - columnheader "Threshold"
+      - columnheader "Rebalance"
+    - rowgroup:
+      - row /RGAGX \(American Funds The Growth Fund of America Class R-6\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ \+\d+\.\d+% ±\d+\.\d+% Sell \$\d+,\d+\.\d+/:
+        - gridcell "RGAGX (American Funds The Growth Fund of America Class R-6)"
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /\+\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Sell \$\d+,\d+\.\d+/
+      - row /VBMPX \(Vanguard Total Bond Market Index Fund Institutional Plus Shares\) \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+,\d+\.\d+/:
+        - gridcell "VBMPX (Vanguard Total Bond Market Index Fund Institutional Plus Shares)"
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+,\d+\.\d+/
+  - button "Collapse Vanguard (by class)" [expanded]
+  - heading "Vanguard (by class)" [level=3]
+  - paragraph: "/Accounts: \\^Assets:US:Vanguard: — Total value: \\$\\d+,\\d+\\.\\d+ — Divergence threshold: ±min\\(5% of the portfolio, \\d+% of the target\\), see the Threshold column/"
+  - grid:
+    - row "Asset class / Commodity Target Current Value Sort Deviation Threshold Rebalance":
+      - columnheader "Asset class / Commodity"
+      - columnheader "Target"
+      - columnheader "Current"
+      - columnheader "Value Sort":
+        - text: ""
+        - button "Sort"
+      - columnheader "Deviation"
+      - columnheader "Threshold"
+      - columnheader "Rebalance"
+    - rowgroup:
+      - row /Collapse stocks stocks \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ \+\d+\.\d+% ±\d+\.\d+% Sell \$\d+,\d+\.\d+/:
+        - gridcell "Collapse stocks stocks":
+          - button "Collapse stocks" [expanded]
+          - text: ""
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /\+\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Sell \$\d+,\d+\.\d+/
+      - row /RGAGX \(American Funds The Growth Fund of America Class R-6\) \d+\.\d+% \$\d+,\d+\.\d+ Sell \$\d+,\d+\.\d+/:
+        - gridcell "RGAGX (American Funds The Growth Fund of America Class R-6)"
+        - gridcell
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell
+        - gridcell
+        - gridcell /Sell \$\d+,\d+\.\d+/
+      - row /Collapse bonds bonds \d+\.\d+% \d+\.\d+% \$\d+,\d+\.\d+ -\d+\.\d+% ±\d+\.\d+% Buy \$\d+,\d+\.\d+/:
+        - gridcell "Collapse bonds bonds":
+          - button "Collapse bonds" [expanded]
+          - text: ""
+        - gridcell /\d+\.\d+%/
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell /-\d+\.\d+%/
+        - gridcell /±\d+\.\d+%/
+        - gridcell /Buy \$\d+,\d+\.\d+/
+      - row /VBMPX \(Vanguard Total Bond Market Index Fund Institutional Plus Shares\) \d+\.\d+% \$\d+,\d+\.\d+ Buy \$\d+,\d+\.\d+/:
+        - gridcell "VBMPX (Vanguard Total Bond Market Index Fund Institutional Plus Shares)"
+        - gridcell
+        - gridcell /\d+\.\d+%/
+        - gridcell /\$\d+,\d+\.\d+/
+        - gridcell
+        - gridcell
+        - gridcell /Buy \$\d+,\d+\.\d+/
+  - switch "Minimize the number of trades when rebalancing asset classes"
+  - text: Minimize the number of trades when rebalancing asset classes

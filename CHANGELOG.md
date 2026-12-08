@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+* feat: add Asset Allocation tab to compare current vs. target allocation and suggest rebalancing; targets can be set per commodity and/or per asset class (bucketed by hierarchical `asset-class` commodity metadata), with per-commodity rebalance suggestions and an optional fewest-trades strategy. The target allocation is read from a shareable YAML file (`asset_allocation_config`), under each portfolio's `allocation` key. The divergence threshold is a band capped from two sides — `of-portfolio` (percentage points of the portfolio) and `of-target` (a fraction of the target itself) — combined with `min()` and defaulting to the 5/25 rule; each side can be set file-wide, per portfolio, and on an individual commodity or asset-class target. Asset classes can nest (a class split into shares of itself, with an optional catch-all sub-class), shown as group rows in the by-class report; targets are percentages (`25%`) or fractions (`1/4`), never bare numbers, and `rest` takes what the other targets of a block leave.
+
 ## v2.8.0 (2026-12-05)
 * Implement custom JSON serialization, bump Fava to 1.31 [#202](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/202) ([@andreasgerstmayr](https://github.com/andreasgerstmayr))
 * fix: return plain floats from IRR and Modified Dietz metrics [#201](https://github.com/andreasgerstmayr/fava-portfolio-returns/pull/201) ([@Boelensman1](https://github.com/Boelensman1))
