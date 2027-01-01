@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
+from typing import TYPE_CHECKING
 from typing import Any
 from typing import Optional
 from typing import TypeAlias
@@ -26,6 +27,9 @@ from fava_portfolio_returns._vendor.beangrow.investments import Currency
 from fava_portfolio_returns._vendor.beangrow.investments import extract
 from fava_portfolio_returns.core.pricer import Pricer
 from fava_portfolio_returns.core.utils import inv_to_currency
+
+if TYPE_CHECKING:
+    from fava_portfolio_returns.api.portfolio import PortfolioValue
 
 InvestmentId: TypeAlias = str
 
@@ -164,11 +168,14 @@ class FilteredPortfolio:
     portfolio: Portfolio
     account_data_list: list[AccountData]
     target_currency: Currency
+    # cached results of portfolio_values(), by (target_currency, start_date, end_date)
+    values_cache: dict[tuple[Currency, datetime.date, datetime.date], list["PortfolioValue"]]
 
     def __init__(self, portfolio: Portfolio, account_data_list: list[AccountData], target_currency: Currency):
         self.portfolio = portfolio
         self.account_data_list = account_data_list
         self.target_currency = target_currency
+        self.values_cache = {}
 
     @property
     def pricer(self) -> Pricer:

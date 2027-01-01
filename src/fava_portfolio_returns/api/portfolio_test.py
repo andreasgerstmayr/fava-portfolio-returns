@@ -196,6 +196,53 @@ plugin "beancount.plugins.implicit_prices"
             PortfolioValue(date=datetime.date(2020, 5, 1), market=D(0), cost=D(0), cash=D(25)),
         ]
 
+    def test_portfolio_values_multiple_lots(self):
+        p = load_portfolio_str(
+            """
+plugin "beancount.plugins.auto_accounts"
+
+2020-01-01 commodity CORP
+
+2020-01-01 price CORP                                  10 USD
+2020-01-01 price EUR                                    2 USD
+2020-01-01 price CORP                                   6 EUR
+
+2020-01-01 * "Buy two lots in USD and one lot in EUR"
+  Assets:Cash                                      -50.00 USD
+  Assets:Cash                                       -5.00 EUR
+  Assets:CORP                                           2 CORP {10 USD, "a"}
+  Assets:CORP                                           3 CORP {10 USD, "b"}
+  Assets:CORP                                           1 CORP {5 EUR}
+
+2020-02-01 * "Buy another lot"
+  Assets:Cash                                      -20.00 USD
+  Assets:CORP                                           1 CORP {20 USD}
+
+2020-03-01 price CORP                                  30 USD
+
+2020-04-01 * "Sell parts of two lots"
+  Assets:CORP                                          -1 CORP {"a"}
+  Assets:CORP                                          -1 CORP {20 USD}
+  Assets:Cash                                       60.00 USD
+  Income:Gains
+            """,
+            BEANGROW_CONFIG_CORP,
+        )
+        values = portfolio_values(p, datetime.date(2020, 1, 1), datetime.date(2020, 4, 1))
+        # the lot in EUR is valued with the CORP/EUR and EUR/USD prices: 1 * 6 * 2 = 12 USD
+        assert values == [
+            PortfolioValue(date=datetime.date(2020, 1, 1), market=D(62), cost=D(60), cash=D(60)),
+            PortfolioValue(date=datetime.date(2020, 2, 1), market=D(72), cost=D(80), cash=D(80)),
+            PortfolioValue(date=datetime.date(2020, 3, 1), market=D(192), cost=D(80), cash=D(80)),
+            PortfolioValue(date=datetime.date(2020, 4, 1), market=D(132), cost=D(50), cash=D(20)),
+        ]
+
+    def test_portfolio_values_cached_per_interval(self):
+        p = load_portfolio_file(Path("example/example.beancount"))
+        start, end = datetime.date(2021, 1, 1), datetime.date(2022, 1, 1)
+        assert portfolio_values(p, start, end) is portfolio_values(p, start, end)
+        assert portfolio_values(p, start, end) != portfolio_values(p, start, datetime.date(2021, 6, 1))
+
     def test_portfolio_values_multiple_commodities(self):
         p = load_portfolio_str(
             """
