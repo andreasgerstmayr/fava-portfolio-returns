@@ -4,16 +4,21 @@ from collections import defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 
+from beancount.core import convert
+from beancount.core.data import Posting
 from beancount.core.inventory import Inventory
+from beancount.core.number import ONE
 from beancount.core.number import ZERO
+from beancount.core.position import Cost
+from beancount.core.position import Position
 
 from fava_portfolio_returns._vendor.beangrow.investments import AccountData
 from fava_portfolio_returns._vendor.beangrow.investments import Cat
 from fava_portfolio_returns._vendor.beangrow.investments import Currency
 from fava_portfolio_returns._vendor.beangrow.investments import produce_cash_flows_general
 from fava_portfolio_returns.core.portfolio import FilteredPortfolio
-from fava_portfolio_returns.core.utils import cost_value_of_inv
 from fava_portfolio_returns.core.utils import get_prices
+from fava_portfolio_returns.core.utils import inv_to_currency
 from fava_portfolio_returns.core.utils import market_value_of_inv
 
 
@@ -55,12 +60,47 @@ class PortfolioValue:
     cash: Decimal
 
 
+class MergedBalance:
+    """A balance which doesn't keep track of individual lots.
+
+    The market value of a position depends on its commodity and cost currency, but not on the cost or date of each lot.
+    Merging the lots avoids looking up the same price for every lot, which is slow for portfolios with many lots.
+    """
+
+    def __init__(self) -> None:
+        # one position per (commodity, cost currency), the cost number and date are placeholders
+        self.units = Inventory()
+        # total cost per currency
+        self.cost = Inventory()
+
+    def add_posting(self, posting: Posting) -> None:
+        # postings are already booked, i.e. units and cost are complete
+        assert posting.units is not None
+        assert posting.cost is None or isinstance(posting.cost, Cost)
+
+        cost = Cost(ONE, posting.cost.currency, datetime.date.min, None) if posting.cost else None
+        self.units.add_amount(posting.units, cost)
+        self.cost.add_amount(convert.get_cost(Position(posting.units, posting.cost)))
+
+
 def portfolio_values(
     p: FilteredPortfolio,
     start_date: datetime.date,
     end_date: datetime.date,
 ) -> list[PortfolioValue]:
     """returns (date,market,cost,cash) for all price and volume changes"""
+    # multiple metrics (e.g. TWR and MDD) are based on the same values
+    key = (p.target_currency, start_date, end_date)
+    if key not in p.values_cache:
+        p.values_cache[key] = compute_portfolio_values(p, start_date, end_date)
+    return p.values_cache[key]
+
+
+def compute_portfolio_values(
+    p: FilteredPortfolio,
+    start_date: datetime.date,
+    end_date: datetime.date,
+) -> list[PortfolioValue]:
     transactions = [txn for ad in p.account_data_list for txn in ad.transactions if txn.date <= end_date]
 
     # Infer the list of required prices.
@@ -119,7 +159,7 @@ def portfolio_values(
 
     # Iterate computing the balance.
     values: list[PortfolioValue] = []
-    balance = Inventory()
+    balance = MergedBalance()
     cf_balance_converted = Decimal(0.0)
     for date, group in itertools.groupby(entry_dates, key=first):
         # Update balances.
@@ -128,7 +168,7 @@ def portfolio_values(
                 continue
             for posting in entry.postings:
                 if posting.meta and posting.meta["category"] is Cat.ASSET:
-                    balance.add_position(posting)
+                    balance.add_posting(posting)
             for flow in produce_cash_flows_general(entry, ""):
                 # Convert flow amount to the target_currency at the date of the flow
                 cash_amount_converted = p.pricer.convert_amount(flow.amount, p.target_currency, date)
@@ -137,8 +177,8 @@ def portfolio_values(
         if date >= first_date:
             # Clamp start_date in case we cut off data at the beginning.
             clamp_date = max(date, start_date)
-            market = market_value_of_inv(p.pricer, p.target_currency, balance, clamp_date)
-            cost = cost_value_of_inv(p.pricer, p.target_currency, balance, clamp_date)
+            market = market_value_of_inv(p.pricer, p.target_currency, balance.units, clamp_date)
+            cost = inv_to_currency(p.pricer, p.target_currency, balance.cost, clamp_date)
             cash = -cf_balance_converted  # sum of cash flows
             values.append(PortfolioValue(date=clamp_date, market=market, cost=cost, cash=cash))
 
